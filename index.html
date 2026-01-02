@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>A Little Note</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --sage-cyan: #8fb5ad;
+      --teal-night: #1f3b3b;
+      --glow: rgba(127, 222, 222, 0.6);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #8fb5ad 0%, #a3c4bc 50%, #8fb5ad 100%);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 40px;
+      padding-bottom: 100px;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          transparent 2px,
+          transparent 4px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.03) 0px,
+          transparent 2px,
+          transparent 4px
+        );
+      z-index: -2;
+    }
+
+    /* floating shapes */
+    .shape {
+      position: absolute;
+      opacity: 0.35;
+      animation: drift 40s infinite alternate ease-in-out;
+      z-index: -2;
+      font-size: 60px;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+    }
+
+    .shape.one { top:10%; left:5%; }
+    .shape.two { bottom:15%; right:10%; animation-duration:55s; font-size: 80px;}
+    .shape.three { top:65%; left:15%; animation-duration:65s; font-size: 50px;}
+    .shape.four { top:40%; right:20%; animation-duration:50s; font-size: 70px;}
+    .shape.five { bottom:40%; left:30%; animation-duration:60s; font-size: 55px;}
+    .shape.six { top:25%; right:5%; animation-duration:45s; font-size: 65px;}
+    .shape.seven { top:5%; right:30%; animation-duration:52s; font-size: 58px;}
+    .shape.eight { bottom:25%; left:8%; animation-duration:48s; font-size: 72px;}
+    .shape.nine { top:50%; left:5%; animation-duration:58s; font-size: 62px;}
+    .shape.ten { bottom:5%; right:35%; animation-duration:54s; font-size: 68px;}
+    .shape.eleven { top:80%; right:15%; animation-duration:46s; font-size: 56px;}
+    .shape.twelve { top:35%; left:40%; animation-duration:62s; font-size: 64px;}
+    .shape.thirteen { bottom:50%; right:5%; animation-duration:57s; font-size: 75px;}
+    .shape.fourteen { top:15%; left:35%; animation-duration:51s; font-size: 60px;}
+    .shape.fifteen { bottom:30%; right:40%; animation-duration:53s; font-size: 70px;}
+
+    @keyframes drift { 
+      from { transform: translateY(0px);} 
+      to { transform: translateY(-45px);} 
+    }
+
+    /* animals */
+    .animal {
+      position: fixed;
+      width: 40px;
+      height: 40px;
+      font-size: 35px;
+      z-index: 10;
+      pointer-events: none;
+      left: -50px;
+      top: 70vh;
+    }
+
+    @keyframes roam {
+      0% { left: -50px; top: 70vh; }
+      50% { left: 50vw; top: 60vh; }
+      100% { left: 110vw; top: 65vh; }
+    }
+
+    @keyframes roam2 {
+      0% { left: -50px; top: 30vh; }
+      50% { left: 50vw; top: 25vh; }
+      100% { left: 110vw; top: 28vh; }
+    }
+
+    @keyframes roam3 {
+      0% { left: -50px; top: 50vh; }
+      50% { left: 50vw; top: 45vh; }
+      100% { left: 110vw; top: 48vh; }
+    }
+
+    @keyframes roam4 {
+      0% { left: -50px; top: 80vh; }
+      50% { left: 50vw; top: 75vh; }
+      100% { left: 110vw; top: 78vh; }
+    }
+
+    /* floating positive words */
+    #floating-words { 
+      position: fixed; 
+      inset:0; 
+      pointer-events:none; 
+      z-index:3;
+      overflow: hidden;
+    }
+
+    .floating-word {
+      position: absolute;
+      font-size: 15px;
+      color: #2d5a52;
+      font-weight: 600;
+      opacity: 0.9;
+      animation: floatWord linear infinite;
+      pointer-events: auto;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+      user-select: none;
+    }
+
+    .floating-word:hover {
+      transform: scale(1.15);
+    }
+
+    .floating-word.scurry {
+      animation: scurryAway 0.6s ease-out forwards;
+    }
+
+    body.night .floating-word {
+      color: #7fdede;
+    }
+
+    @keyframes floatWord {
+      0% { transform: translate(0px,0px) rotate(0deg); }
+      50% { transform: translate(10px,-20px) rotate(15deg); }
+      100% { transform: translate(-10px,10px) rotate(-10deg); }
+    }
+
+    @keyframes scurryAway {
+      0% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.3) rotate(15deg); opacity: 1; }
+      100% { transform: scale(0.3) translateY(-100px) rotate(45deg); opacity: 0; }
+    }
+
+    /* cards layout */
+    .cards-container { 
+      display: flex; 
+      flex-direction: column; 
+      align-items: center; 
+      gap: 30px;
+      max-width: 100%;
+      padding: 0 20px;
+    }
+
+    .bottom-cards { 
+      display: flex; 
+      justify-content: center; 
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* game card */
+    #game-card {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .memory-game {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 1rem;
+    }
+
+    .memory-card {
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #7fdede 0%, #6fd0d0 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    .memory-card:hover {
+      transform: scale(1.05);
+    }
+
+    .memory-card.flipped {
+      background: white;
+      transform: rotateY(180deg);
+    }
+
+    .memory-card.matched {
+      background: #a3e0c4;
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    body.night .memory-card {
+      background: linear-gradient(135deg, #4d7373 0%, #3d6363 100%);
+    }
+
+    body.night .memory-card.flipped {
+      background: #243f3f;
+    }
+
+    body.night .memory-card.matched {
+      background: #2d5a52;
+    }
+
+    .game-stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    body.night .game-stats {
+      color: #cceaea;
+    }
+
+    /* shared card styling */
+    .card {
+      background: white;
+      padding: 2rem;
+      border-radius: 22px;
+      width: 320px;
+      max-width: 100%;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    /* 3D hover/tap effect */
+    .card:hover { transform: translateY(-6px) scale(1.02); }
+    .card.active { transform: scale(0.97); }
+    .card.breathe-in { transform: scale(1.05); box-shadow: 0 0 40px var(--glow);}
+    .card.breathe-out { transform: scale(0.98); box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+    .card.sound-enabled { box-shadow: 0 0 45px rgba(127, 222, 222, 0.35); }
+
+    /* labels and messages */
+    .label { font-size: 0.9rem; margin-bottom:0.5rem; opacity:0.8; }
+    #message, #breathing-msg, #joke-msg { font-size:1.3rem; line-height:1.5; }
+    .micro { font-size:0.9rem; color:#666; margin-top:0.5rem; }
+
+    /* mood emojis */
+    .mood { display:flex; justify-content:center; gap:1rem; margin:1rem 0;}
+    .mood span { font-size:1.2rem; cursor:pointer; transition: transform 0.2s ease;}
+    .mood span:hover { transform: scale(1.3); }
+
+    /* joke button */
+    #joke-btn { 
+      cursor:pointer; 
+      border:none; 
+      border-radius:6px; 
+      padding:0.5rem 1rem; 
+      background:#7fdede; 
+      font-size:1rem;
+      transition: all 0.2s ease;
+    }
+    #joke-btn:hover {
+      background: #6fd0d0;
+      transform: scale(1.05);
+    }
+
+    /* hidden message */
+    #time { font-size:0.8rem; color:#777; display: block; margin-top: 0.5rem; }
+    .hidden { 
+      font-size:0.8rem; 
+      color:#999; 
+      opacity:0; 
+      margin-top:0.6rem; 
+      transition: opacity 0.4s ease;
+      display: block;
+    }
+    .card.show-hidden .hidden { opacity:1; }
+
+    /* night mode */
+    body.night { background: var(--teal-night);}
+    body.night .card { background:#243f3f; color:#e7f6f6; }
+    body.night .micro, body.night #time { color:#cceaea; }
+    body.night .hidden { color: #b8eeee; }
+    body.night #joke-btn { background: #4d7373; color: #e7f6f6; }
+
+    /* audio controls */
+    .audio-controls {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      display: flex;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .audio-btn {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      border: none;
+      background: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      cursor: pointer;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    .audio-btn:active {
+      transform: scale(0.95);
+    }
+
+    body.night .audio-btn {
+      background: #243f3f;
+      color: #e7f6f6;
+    }
+
+    /* diary box in bottom-right corner */
+    .diary {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 200px;
+      z-index: 2;
+    }
+
+    .diary label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      color: #2d5a52;
+    }
+
+    body.night .diary label {
+      color: #b8eeee;
+    }
+
+    .diary textarea {
+      width:100%; 
+      min-height:80px; 
+      border-radius:12px; 
+      padding:0.8rem;
+      resize:vertical; 
+      border:1px solid #ccc; 
+      font-family:inherit;
+      box-sizing: border-box;
+    }
+
+    body.night .diary textarea {
+      background: #243f3f;
+      color: #e7f6f6;
+      border-color: #4d7373;
+    }
+
+    @media (max-width: 768px) {
+      .diary {
+        position: static;
+        width: 90%;
+        margin: 20px auto;
+      }
+      
+      .audio-controls {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 100px;
+      }
+      
+      .cards-container {
+        padding-bottom: 20px;
+      }
+    }
+
+    /* Letter envelope at top */
+    .envelope-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      width: 60px;
+      height: 60px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      transition: all 0.3s ease;
+      z-index: 100;
+      border: none;
+    }
+
+    .envelope-btn:hover {
+      transform: scale(1.1) rotate(5deg);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+    }
+
+    body.night .envelope-btn {
+      background: #243f3f;
+    }
+
+    /* Letter modal overlay */
+    .letter-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .letter-overlay.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Letter paper */
+    .letter {
+      background: #fffef7;
+      width: 90%;
+      max-width: 500px;
+      max-height: 80vh;
+      padding: 3rem 2.5rem;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      position: relative;
+      animation: slideUp 0.4s ease;
+      overflow-y: auto;
+      font-family: 'Georgia', serif;
+    }
+
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .letter-close {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #f0f0f0;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .letter-close:hover {
+      background: #e0e0e0;
+      transform: rotate(90deg);
+    }
+
+    .letter-content {
+      color: #333;
+      line-height: 1.8;
+      font-size: 1.1rem;
+    }
+
+    .letter-content h2 {
+      margin-top: 0;
+      margin-bottom: 1.5rem;
+      color: #2d5a52;
+      font-size: 1.8rem;
+    }
+
+    .letter-content p {
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- background shapes -->
+  <div class="shape one">💚</div>
+  <div class="shape two">☁️</div>
+  <div class="shape three">💖</div>
+  <div class="shape four">🌸</div>
+  <div class="shape five">✨</div>
+  <div class="shape six">🌙</div>
+  <div class="shape seven">💕</div>
+  <div class="shape eight">☁️</div>
+  <div class="shape nine">💗</div>
+  <div class="shape ten">🌺</div>
+  <div class="shape eleven">⭐</div>
+  <div class="shape twelve">💫</div>
+  <div class="shape thirteen">☁️</div>
+  <div class="shape fourteen">💝</div>
+  <div class="shape fifteen">🌼</div>
+
+  <!-- little animals (using emoji since images aren't available) -->
+  <div class="animal" style="animation: roam 20s linear infinite; animation-delay:0s;">🦎</div>
+  <div class="animal" style="animation: roam2 22s linear infinite; animation-delay:4s;">🐸</div>
+  <div class="animal" style="animation: roam3 24s linear infinite; animation-delay:8s;">🐍</div>
+  <div class="animal" style="animation: roam 26s linear infinite; animation-delay:12s;">🦖</div>
+  <div class="animal" style="animation: roam4 21s linear infinite; animation-delay:16s;">🐊</div>
+  <div class="animal" style="animation: roam2 23s linear infinite; animation-delay:20s;">🦕</div>
+  <div class="animal" style="animation: roam3 25s linear infinite; animation-delay:24s;">🐢</div>
+
+  <!-- floating positive words -->
+  <div id="floating-words"></div>
+
+  <!-- Envelope button -->
+  <button class="envelope-btn" id="envelope-btn">💌</button>
+
+  <!-- Letter modal overlay -->
+  <div class="letter-overlay" id="letter-overlay">
+    <div class="letter">
+      <button class="letter-close" id="letter-close">✕</button>
+      <div class="letter-content">
+        <h2>HAPPIEST BIRTHDAY TO YOU, AARUSHIIIII 🎉🎂💖</h2>
+        
+        <p>You wrote me a letter by hand, so it felt only fair that I wrote you one digitally 😣✨</p>
+        
+        <p><strong>A little story session, if you will:</strong></p>
+        
+        <p>I still remember the first time I saw you during the interview for the CST role and how genuinely excited I was that you were in my group. I do not think we spoke much back then, but I clearly remember going home and looking up your Instagram (yes, I know, creep alert 🚨, but I promise I do not usually do that). Your account was private at the time, so I asked Kartikay to look it up since he already followed you. I did some stalking, and I immediately thought, "Yeah, she is completely out of my league," and honestly dropped the idea of ever talking to you.</p>
+        
+        <p>Then August training came around, and I saw you again and you were in Risley!! This time, it felt different. I knew I could actually talk to you in person instead of through Instagram, because I genuinely do not know how to randomly start conversations online. I was hellbent to make something happen this time ffs.</p>
+        
+        <p>I was literally giving myself motivational speeches and TED Talks at night, convincing myself to grow the balls to talk to you. And eventually, I did (at least I think I did). I tried every possible way to talk to you, trust me. Even during moments when it might have seemed like I did not want to talk to you, I was internally panicking 😭. I just thought I might be doing too much and did not want to overstep.</p>
+        
+        <p>You are, and I say this with utmost sincerity, the first girl I have had a crush on since high school. You genuinely had me acting like a sixteen-year-old again, butterflies and all 🦋. I know it sounds corny, but it is the truth icl.</p>
+        
+        <p>And for the record, I do not mind you venting, rambling, complaining, or talking about anything at all. In fact, that is one of the things I love about you. So please never think you are being too much or coming on heavy with your problems. I am always willing to listen 🤍.</p>
+        
+        <p>Enough of the cheesy stuff. Now, onto the website.</p>
+        
+        <p>When I heard about you qualifying for the PTSD study, I wasn't too worried initially. I assumed it was just another study. But when I actually looked at the questions required to qualify, I found myself thinking, Is she ok or just pretending so pls do not ever hurt yourself (I'm serious, idk how serious you are 😭).</p>
+        
+        <p>So, I made you a website. Something you can open anytime and just unwind a little. I did not know what else to do, and the idea honestly came to me randomly while I was lying down. Whenever you feel overwhelmed, do not feel like talking to anyone, or just need a quiet moment, you can use this app. I am not sure how much it helps, but I genuinely tried to experiment and make something meaningful for you.</p>
+        
+        <p><strong>Things you can do on the website:</strong></p>
+        
+        <p>1. The first card shows a short message based on the time of day (morning, afternoon, or evening). You can click the card to change the message, and there are small interactive emojis as well. Clicking anywhere on the screen starts mellow background music, which you can pause or skip whenever you want.</p>
+        
+        <p>2. There is a breathing exercise card on the left. It is simple and not overly complicated, just something to help you slow down.</p>
+        
+        <p>3. Another card contains jokes (over 200 of them). They are cheesy, pun-filled, and mostly terrible, but I think those are the ones that help the most during low moments.</p>
+        
+        <p>4. There is also a memory game. It is pretty basic, and I am sure you will know how to play it.</p>
+        
+        <p>5. There is a small thoughts area where you can write whatever you want. It stays there unless you clear your browsing data or cookies.</p>
+        
+        <p><strong>Extra notes:</strong></p>
+        
+        <p>1. The website changes colours depending on the time of day: light mode in the morning until 6 PM, and night mode afterwards.</p>
+        
+        <p>2. I gathered fifteen words starting with the letter "A," like you once mentioned during a shift. They float around the screen too.</p>
+        
+        <p>3. There are also small reptiles and animals floating around because you love snakes and animals.</p>
+        
+        <p>That is pretty much everything. Just remember, whenever you use this website, that someone made it specifically for you. You will always be heard, cared for, and loved for who you are. You are never alone 🤍.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CARDS CONTAINER -->
+  <div class="cards-container">
+    <div class="card" id="main-card">
+      <div class="label" id="label"></div>
+      <p id="message"></p>
+      <p class="micro" id="micro"></p>
+
+      <div class="mood">
+        <span data-mood="ok">🌤️</span>
+        <span data-mood="heavy">🌧️</span>
+        <span data-mood="good">✨</span>
+      </div>
+
+      <span id="time"></span>
+      <span class="hidden" id="hidden">I made this because I care about you.</span>
+    </div>
+
+    <div class="bottom-cards">
+      <div class="card" id="breathing-card">
+        <div class="label">🫁 Take a Breath</div>
+        <p id="breathing-msg">Tap to start breathing exercise</p>
+      </div>
+
+      <div class="card" id="joke-card">
+        <div class="label">😂 Joke Time</div>
+        <p id="joke-msg">Tap the button for a joke!</p>
+        <button id="joke-btn">Tell me a joke</button>
+      </div>
+    </div>
+
+    <!-- Memory game card -->
+    <div class="card" id="game-card">
+      <div class="label">🎮 Memory Match</div>
+      <p style="font-size: 0.9rem; margin-bottom: 0.5rem;">memory game for ur tiny ass head ❤️</p>
+      <div class="memory-game" id="memory-game"></div>
+      <div class="game-stats">
+        <span>Moves: <strong id="moves">0</strong></span>
+        <span>Matches: <strong id="matches">0/8</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- audio controls in bottom-left corner -->
+  <div class="audio-controls">
+    <button class="audio-btn" id="play-pause-btn" title="Play/Pause">▶️</button>
+    <button class="audio-btn" id="next-btn" title="Next track">⏭️</button>
+  </div>
+
+  <!-- diary in bottom-right corner -->
+  <div class="diary">
+    <label for="diary-text">Your thoughts:</label>
+    <textarea id="diary-text" placeholder="Write a little here…"></textarea>
+  </div>
+
+  <!-- ambient audio -->
+  <audio id="ambient" loop></audio>
+
+  <script>
+    // --- cards & elements ---
+    const mainCard = document.getElementById("main-card");
+    const breathingCard = document.getElementById("breathing-card");
+    const jokeCard = document.getElementById("joke-card");
+
+    const labelEl = document.getElementById("label");
+    const messageEl = document.getElementById("message");
+    const microEl = document.getElementById("micro");
+    const timeEl = document.getElementById("time");
+    const hiddenEl = document.getElementById("hidden");
+    const diary = document.getElementById("diary-text");
+
+    const jokeMsg = document.getElementById("joke-msg");
+    const jokeBtn = document.getElementById("joke-btn");
+    const breathingMsg = document.getElementById("breathing-msg");
+
+    const containerWords = document.getElementById("floating-words");
+
+    // --- POSITIVE "A" words ---
+    const positiveA = [
+      "Admirable","Amazing","Awesome","Affectionate","Astounding",
+      "Authentic","Attractive","Accomplished","Artistic","Ambitious",
+      "Adventurous","Amusing","Alert","Appreciated","Angel-like"
+    ];
+
+    // --- ambient sounds ---
+    const audio = document.getElementById("ambient");
+    const sounds = ["sounds/breeze.mp3","sounds/ocean.mp3","sounds/chimes.mp3","sounds/Alien.mp3","sounds/Meteorites.mp3","sounds/Rain.mp3"];
+    let currentTrack = Math.floor(Math.random() * sounds.length);
+    audio.src = sounds[currentTrack];
+    audio.volume = 0.15;
+
+    const playPauseBtn = document.getElementById("play-pause-btn");
+    const nextBtn = document.getElementById("next-btn");
+
+    let soundEnabled = false;
+    function enableSound() {
+      if (soundEnabled) return;
+      audio.play().then(()=>{
+        soundEnabled=true;
+        playPauseBtn.textContent = "⏸️";
+        mainCard.classList.add("sound-enabled");
+        breathingCard.classList.add("sound-enabled");
+        jokeCard.classList.add("sound-enabled");
+      }).catch(()=>{});
+    }
+    ["click","touchstart"].forEach(evt=>document.body.addEventListener(evt, enableSound,{once:true}));
+
+    // Play/Pause button
+    playPauseBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!soundEnabled) {
+        enableSound();
+        return;
+      }
+      
+      if (audio.paused) {
+        audio.play();
+        playPauseBtn.textContent = "⏸️";
+      } else {
+        audio.pause();
+        playPauseBtn.textContent = "▶️";
+      }
+    });
+
+    // Next track button
+    nextBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!soundEnabled) {
+        enableSound();
+      }
+      
+      currentTrack = (currentTrack + 1) % sounds.length;
+      audio.src = sounds[currentTrack];
+      audio.play();
+      playPauseBtn.textContent = "⏸️";
+    });
+
+    // --- time of day content ---
+    const now = new Date();
+    const hour = now.getHours();
+
+    function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+    const content = {
+      morning:{
+        label:"🌞 Morning",
+        messages:[
+          "Good morning. You don't have to rush.",
+          "A soft start is allowed today.",
+          "I hope today feels kind.",
+          "Today is yours to shape gently.",
+          "You're allowed to take your time.",
+          "This morning holds space for you."
+        ], 
+        micro:"No pressure today."
+      },
+      afternoon:{
+        label:"🌤️ Afternoon",
+        messages:[
+          "Pause. Breathe.",
+          "Unclench your shoulders.",
+          "You're doing okay.",
+          "It's okay to rest for a moment.",
+          "You don't have to be perfect right now.",
+          "Small steps still count."
+        ], 
+        micro:"You're allowed to stop for a moment."
+      },
+      evening:{
+        label:"🌙 Evening",
+        messages:[
+          "You did enough today.",
+          "Let the day end here.",
+          "Rest is not a reward.",
+          "You made it through today.",
+          "Tomorrow doesn't need you yet.",
+          "It's safe to let go now."
+        ], 
+        micro:"Tomorrow can wait."
+      }
+    };
+
+    let state;
+    if(hour>=5 && hour<12) state="morning";
+    else if(hour>=12 && hour<18) state="afternoon";
+    else state="evening";
+
+    labelEl.textContent = content[state].label;
+    messageEl.textContent = pick(content[state].messages);
+    microEl.textContent = pick(positiveA);
+    timeEl.textContent = now.toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+    if(state==="evening") document.body.classList.add("night");
+
+    // --- main card interactions ---
+    ["mousedown","touchstart"].forEach(evt=>mainCard.addEventListener(evt,()=>mainCard.classList.add("active")));
+    ["mouseup","touchend","mouseleave"].forEach(evt=>mainCard.addEventListener(evt,()=>mainCard.classList.remove("active")));
+
+    // Click to change affirmation
+    mainCard.addEventListener("click", () => {
+      messageEl.textContent = pick(content[state].messages);
+      microEl.textContent = pick(positiveA);
+    });
+
+    // --- hidden message ---
+    let pressTimer;
+    mainCard.addEventListener("mousedown",()=>{ pressTimer=setTimeout(()=>{mainCard.classList.add("show-hidden");},800); });
+    mainCard.addEventListener("touchstart",()=>{ pressTimer=setTimeout(()=>{mainCard.classList.add("show-hidden");},800); });
+    mainCard.addEventListener("mouseup",()=>clearTimeout(pressTimer));
+    mainCard.addEventListener("touchend",()=>clearTimeout(pressTimer));
+    mainCard.addEventListener("mouseleave",()=>clearTimeout(pressTimer));
+
+    // --- mood tap ---
+    document.querySelectorAll(".mood span").forEach(icon=>{
+      icon.addEventListener("click",(e)=>{ 
+        e.stopPropagation();
+        microEl.textContent="Thanks for checking in."; 
+      });
+    });
+
+    // --- BREATHING CARD ---
+    let breathing=false;
+    breathingCard.addEventListener("click",()=>{
+      if(breathing) return;
+      breathing=true;
+      breathingMsg.textContent="Inhale…";
+      breathingCard.classList.add("breathe-in");
+
+      setTimeout(()=>{ breathingMsg.textContent="Hold…"; },3000);
+      setTimeout(()=>{ 
+        breathingCard.classList.remove("breathe-in"); 
+        breathingCard.classList.add("breathe-out"); 
+        breathingMsg.textContent="Exhale…"; 
+      },5000);
+      setTimeout(()=>{ 
+        breathingCard.classList.remove("breathe-out"); 
+        breathingMsg.textContent="Tap to start breathing exercise"; 
+        breathing=false; 
+      },9000);
+    });
+
+    // --- JOKE CARD ---
+    const jokes = [
+      "Why don't skeletons fight each other? They don't have the guts!",
+      "I told a joke to a wall… it didn't crack up.",
+      "Why did the frog take the bus? His car got toad away!",
+      "What do you call a bear with no teeth? A gummy bear!",
+      "Why did the cookie go to the doctor? It felt crumbly.",
+      "What do you call a lazy kangaroo? A pouch potato!",
+      "I'm reading a book on anti-gravity. It's impossible to put down.",
+      "Why do cows have hooves instead of feet? Because they lactose.",
+      "I used to play piano by ear, but now I use my hands.",
+      "What's the best thing about Switzerland? I don't know, but the flag is a big plus.",
+      "I'm terrified of elevators, so I'm taking steps to avoid them.",
+      "Why don't scientists trust atoms? Because they make up everything.",
+      "I told my wife she was drawing her eyebrows too high. She looked surprised.",
+      "What do you call a fish wearing a bowtie? Sofishticated.",
+      "Why did the scarecrow win an award? He was outstanding in his field.",
+      "I only know 25 letters of the alphabet. I don't know y.",
+      "What did the ocean say to the beach? Nothing, it just waved.",
+      "Why don't eggs tell jokes? They'd crack each other up.",
+      "I'm on a seafood diet. I see food and I eat it.",
+      "Why did the bicycle fall over? It was two tired.",
+      "What do you call a fake noodle? An impasta.",
+      "I used to hate facial hair, but then it grew on me.",
+      "Why can't you hear a pterodactyl using the bathroom? Because the P is silent.",
+      "What's orange and sounds like a parrot? A carrot.",
+      "I bought shoes from a drug dealer. I don't know what he laced them with, but I've been tripping all day.",
+      "Why did the math book look sad? It had too many problems.",
+      "What do you call a dinosaur that crashes his car? Tyrannosaurus Wrecks.",
+      "I'm friends with 25 letters of the alphabet. I don't know y.",
+      "Why don't oysters donate to charity? Because they're shellfish.",
+      "What did one hat say to the other? You stay here, I'll go on ahead.",
+      "Why did the coffee file a police report? It got mugged.",
+      "I told my computer I needed a break, and now it won't stop sending me Kit-Kats.",
+      "What do you call a belt made of watches? A waist of time.",
+      "Why did the tomato turn red? Because it saw the salad dressing.",
+      "I'm trying to organize a hide and seek tournament, but good players are hard to find.",
+      "What do you call a pile of cats? A meowtain.",
+      "Why did the golfer bring two pairs of pants? In case he got a hole in one.",
+      "I couldn't figure out why the baseball kept getting bigger. Then it hit me.",
+      "What do you call a can opener that doesn't work? A can't opener.",
+      "Why do seagulls fly over the sea? Because if they flew over the bay, they'd be bagels.",
+      "I started a band called 999 Megabytes. We haven't gotten a gig yet.",
+      "What's the difference between a poorly dressed man on a tricycle and a well-dressed man on a bicycle? Attire.",
+      "I got fired from my job at the bank today. An old lady asked me to check her balance, so I pushed her over.",
+      "Why did the stadium get hot after the game? All the fans left.",
+      "What's Forrest Gump's password? 1forrest1.",
+      "I'm reading a book about teleportation. It's bound to take me places.",
+      "Why do French people eat snails? Because they don't like fast food.",
+      "I have a joke about construction, but I'm still working on it.",
+      "What do you call a magician who loses his magic? Ian.",
+      "Why did the picture go to jail? Because it was framed.",
+      "I went to buy some camouflage trousers, but I couldn't find any.",
+      "What's the best way to watch a fishing tournament? Live stream.",
+      "I used to be addicted to soap, but I'm clean now.",
+      "Why did the nurse need a red pen? In case she needed to draw blood.",
+      "What do you call a parade of rabbits hopping backwards? A receding hare-line.",
+      "I'm emotionally constipated. I haven't given a crap in days.",
+      "Why did the mushroom go to the party? Because he was a fungi.",
+      "What's a ninja's favorite type of shoes? Sneakers.",
+      "I have a few jokes about unemployed people, but none of them work.",
+      "Why did the invisible man turn down the job offer? He couldn't see himself doing it.",
+      "What do you call a bee that can't make up its mind? A maybe.",
+      "I asked the gym trainer which machine I should use to impress women. He said the ATM.",
+      "Why don't programmers like nature? It has too many bugs.",
+      "What did the janitor say when he jumped out of the closet? Supplies!",
+      "Why did the chicken join a band? Because it had the drumsticks.",
+      "I told my girlfriend she drew her eyebrows on too high. She seemed surprised.",
+      "What do you call a sleeping bull? A bulldozer.",
+      "Why don't some couples go to the gym? Because some relationships don't work out.",
+      "I'm afraid for the calendar. Its days are numbered.",
+      "What do you call a sad coffee? Depresso.",
+      "Why don't skeletons go trick or treating? They have no body to go with.",
+      "What did the grape do when he got stepped on? He let out a little wine.",
+      "Why did the hipster burn his tongue? He drank his coffee before it was cool.",
+      "What do you call cheese that isn't yours? Nacho cheese.",
+      "Why did the Oreo go to the dentist? Because it lost its filling.",
+      "I have a joke about paper, but it's tearable.",
+      "What do you call a row of rabbits walking backwards? A receding hare line.",
+      "Why did the barber win the race? He knew a shortcut.",
+      "What do you get when you cross a snowman and a vampire? Frostbite.",
+      "Why don't skeletons fight? They don't have the stomach for it.",
+      "What's a skeleton's least favorite room? The living room.",
+      "Why did the student eat his homework? Because the teacher said it was a piece of cake.",
+      "What do you call a factory that makes okay products? A satisfactory.",
+      "Why don't mountains get cold in winter? They wear snowcaps.",
+      "What do you call a bear in the rain? A drizzly bear.",
+      "Why did the banana go to the doctor? It wasn't peeling well.",
+      "What do you call a deer with no eyes? No eye deer.",
+      "Why did the computer go to the doctor? It had a virus.",
+      "What do you call a sleeping pizza? A piZZZa.",
+      "Why did the man put his money in the freezer? He wanted cold hard cash.",
+      "What do you call a boomerang that doesn't come back? A stick.",
+      "Why did the melon jump into the lake? It wanted to be a water-melon.",
+      "What do you call a alligator in a vest? An investigator.",
+      "Why did the phone wear glasses? It lost its contacts.",
+      "What do you call a laughing motorcycle? A Yamahahaha.",
+      "Why did the skeleton go to the party alone? He had no body to go with him.",
+      "What do you call a train carrying bubblegum? A chew-chew train.",
+      "Why did the coach go to the bank? To get his quarterback.",
+      "What do you call a fish with no eyes? Fsh.",
+      "Why did the belt go to jail? For holding up a pair of pants.",
+      "What do you call a monkey that loves chips? A chip-monk.",
+      "Why did the kid throw butter out the window? To see a butter-fly.",
+      "What do you call a nosy pepper? Jalapeño business.",
+      "Why did the tree go to the dentist? It needed a root canal.",
+      "What do you call a dog magician? A labracadabrador.",
+      "Why did the frog call his insurance company? He had a jump in his car.",
+      "What do you call a pony with a sore throat? A little hoarse.",
+      "Why did the duck cross the road? To prove he wasn't a chicken.",
+      "What do you call a group of musical whales? An orca-stra.",
+      "Why did the golfer wear two pairs of socks? In case he got a hole in one.",
+      "What do you call a snake that works for the government? A civil serpent.",
+      "Why did the cookie cry? Because his mom was a wafer too long.",
+      "What do you call a cow with a twitch? Beef jerky.",
+      "Why did the woman throw her watch out the window? She wanted to see time fly.",
+      "What do you call a pig that does karate? A pork chop.",
+      "Why did the man run around his bed? To catch up on his sleep.",
+      "What do you call a sheep with no legs? A cloud.",
+      "Why did the computer catch a cold? It left its Windows open.",
+      "What do you call a Mexican who lost his car? Carlos.",
+      "Why did the banker quit his job? He lost interest.",
+      "What do you call a fly without wings? A walk.",
+      "Why did the chicken go to the seance? To talk to the other side.",
+      "What do you call a Spanish bodybuilder who's lost his protein? No whey José.",
+      "Why did the scarecrow become a successful neurosurgeon? He was outstanding in his field.",
+      "What do you call a line of men waiting to get haircuts? A barber-queue.",
+      "Why did the girl bring a ladder to the bar? She heard the drinks were on the house.",
+      "What do you call a priest who becomes a lawyer? A father-in-law.",
+      "Why did the woman bring a pencil to bed? To draw the curtains.",
+      "What do you call a sleeping T-Rex? A dino-snore.",
+      "Why did the scarecrow get promoted? He was outstanding in his field.",
+      "What do you call a fake stone? A sham rock.",
+      "Why did the gardener plant light bulbs? He wanted to grow a power plant.",
+      "What do you call an anxious dinosaur? A nervous Rex.",
+      "Why did the math teacher break up with the history teacher? There was no chemistry.",
+      "What do you call a psychic little person who escaped from prison? A small medium at large.",
+      "Why did the gym close down? It just didn't work out.",
+      "What do you call a dinosaur with an extensive vocabulary? A thesaurus.",
+      "Why did the astronaut break up with his girlfriend? He needed space.",
+      "What do you call a snowman with a six-pack? An abdominal snowman.",
+      "Why did the smartphone need glasses? It lost all its contacts.",
+      "What do you call a woman who sets fire to her bills? Bernadette.",
+      "Why did the toilet paper roll down the hill? To get to the bottom.",
+      "What do you call a man with a rubber toe? Roberto.",
+      "Why did the bicycle stand up by itself? It was two tired to lie down.",
+      "What do you call a can of soup that eats other cans of soup? A can-ibal.",
+      "Why did the scarecrow win employee of the month? He was outstanding in his field.",
+      "What do you call a belt with a watch on it? A waist of time.",
+      "Why did the burglar take a bath? He wanted to make a clean getaway.",
+      "What do you call an alligator detective? An investi-gator.",
+      "Why did the coffee bean keep checking his watch? Because he was pressed for time.",
+      "What do you call a bear with no socks? Bare-foot.",
+      "Why did the restaurant on the moon get bad reviews? It had no atmosphere.",
+      "What do you call a grumpy cow? Moooody.",
+      "Why did the student study in the airplane? He wanted a higher education.",
+      "What do you call a dinosaur that never gives up? Try-try-try-ceratops.",
+      "Why did the computer go to therapy? It had too many issues.",
+      "What do you call a parade of rabbits hopping away? A receding hare-line.",
+      "Why did the orange stop in the middle of the road? It ran out of juice.",
+      "What do you call a pig that knows karate? A pork chop.",
+      "Why did the calendar look so popular? It had a lot of dates.",
+      "What do you call a sheep covered in chocolate? A candy baa.",
+      "Why did the man put his car in the oven? He wanted a hot rod.",
+      "What do you call a cow that plays guitar? A moo-sician.",
+      "Why did the tomato blush? It saw the salad dressing.",
+      "What do you call a sleeping werewolf? An unaware-wolf.",
+      "Why did the donut go to the dentist? It needed a filling.",
+      "What do you call a rabbit with fleas? Bugs Bunny.",
+      "Why did the dad joke cross the road? To get to the punchline.",
+      "What do you call a dishonest noodle? An impasta.",
+      "Why did the golfer bring an extra pair of pants? In case he got a hole in one.",
+      "What do you call a chicken staring at lettuce? A chicken sees a salad.",
+      "Why did the bicycle keep falling over? It was two tired.",
+      "What do you call a fish that wears a crown? King fish.",
+      "Why did the mushroom get invited to parties? Because he's a fungi.",
+      "What do you call a dog on the beach in summer? A hot dog.",
+      "Why did the balloon go near the needle? It wanted to be a pop star.",
+      "What do you call a book club that's been stuck on the same book for years? Church.",
+      "Why did the teddy bear say no to dessert? She was stuffed.",
+      "What do you call a singing laptop? A Dell.",
+      "Why did the duck go to rehab? He was a quack addict.",
+      "What do you call a careful wolf? Aware wolf.",
+      "Why did the gym teacher go to jail? He got caught using performance-enhancing drugs.",
+      "What do you call an elephant that doesn't matter? Irrelephant.",
+      "Why did the baker stop making donuts? He was tired of the hole business.",
+      "What do you call a lazy doctor? Dr. Dew Little.",
+      "Why did the yogurt go to the museum? It was cultured.",
+      "What do you call a tired pea? Sleep-pea.",
+      "Why did the corn stalk get mad at the farmer? He kept pulling its ears.",
+      "What do you call a potato wearing glasses? A spec-tater.",
+      "Why did the rooster cross the road? To prove he wasn't a chicken."
+    ];
+    jokeBtn.addEventListener("click",(e)=>{ 
+      e.stopPropagation();
+      jokeMsg.textContent=pick(jokes); 
+    });
+
+    // --- diary storage ---
+    try {
+      const saved = localStorage.getItem("diary");
+      if (saved) diary.value = saved;
+    } catch(e) {
+      console.log("Storage not available");
+    }
+    
+    diary.addEventListener("input",()=>{ 
+      try {
+        localStorage.setItem("diary", diary.value); 
+      } catch(e) {
+        console.log("Storage not available");
+      }
+    });
+
+    // --- MEMORY GAME ---
+    const gameContainer = document.getElementById("memory-game");
+    const movesEl = document.getElementById("moves");
+    const matchesEl = document.getElementById("matches");
+
+    const emojis = ["🦎", "🐸", "🐢", "🦖", "🌸", "⭐", "🌙", "💚"];
+    let cards = [...emojis, ...emojis]; // duplicate for pairs
+    let flippedCards = [];
+    let matchedPairs = 0;
+    let moves = 0;
+    let canFlip = true;
+
+    // Shuffle array
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // Initialize game
+    function initGame() {
+      gameContainer.innerHTML = "";
+      cards = shuffle([...emojis, ...emojis]);
+      flippedCards = [];
+      matchedPairs = 0;
+      moves = 0;
+      canFlip = true;
+      movesEl.textContent = "0";
+      matchesEl.textContent = "0/8";
+
+      cards.forEach((emoji, index) => {
+        const card = document.createElement("div");
+        card.classList.add("memory-card");
+        card.dataset.emoji = emoji;
+        card.dataset.index = index;
+        card.textContent = "?";
+        
+        card.addEventListener("click", () => flipCard(card));
+        gameContainer.appendChild(card);
+      });
+    }
+
+    function flipCard(card) {
+      if (!canFlip || card.classList.contains("flipped") || card.classList.contains("matched")) {
+        return;
+      }
+
+      card.classList.add("flipped");
+      card.textContent = card.dataset.emoji;
+      flippedCards.push(card);
+
+      if (flippedCards.length === 2) {
+        canFlip = false;
+        moves++;
+        movesEl.textContent = moves;
+
+        const [card1, card2] = flippedCards;
+
+        if (card1.dataset.emoji === card2.dataset.emoji) {
+          // Match!
+          setTimeout(() => {
+            card1.classList.add("matched");
+            card2.classList.add("matched");
+            matchedPairs++;
+            matchesEl.textContent = `${matchedPairs}/8`;
+            flippedCards = [];
+            canFlip = true;
+
+            // Check if game is won
+            if (matchedPairs === 8) {
+              setTimeout(() => {
+                alert(`🎉 You won in ${moves} moves! Great job!`);
+                initGame();
+              }, 500);
+            }
+          }, 500);
+        } else {
+          // No match
+          setTimeout(() => {
+            card1.classList.remove("flipped");
+            card2.classList.remove("flipped");
+            card1.textContent = "?";
+            card2.textContent = "?";
+            flippedCards = [];
+            canFlip = true;
+          }, 1000);
+        }
+      }
+    }
+
+    initGame();
+
+    // --- FLOATING POSITIVE WORDS ---
+    // Function to check if position overlaps with cards
+    function isOverlappingCard(x, y) {
+      const cards = document.querySelectorAll('.card, .diary, .audio-controls');
+      const buffer = 80; // pixels of clearance around cards
+      
+      for (let card of cards) {
+        const rect = card.getBoundingClientRect();
+        if (x > rect.left - buffer && x < rect.right + buffer &&
+            y > rect.top - buffer && y < rect.bottom + buffer) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function getRandomPosition() {
+      let x, y, attempts = 0;
+      const maxAttempts = 50;
+      
+      do {
+        // Use wider range for positioning
+        x = 5 + Math.random() * 90; // 5% to 95% of viewport width
+        y = 5 + Math.random() * 90; // 5% to 95% of viewport height
+        attempts++;
+      } while (isOverlappingCard(window.innerWidth * x / 100, window.innerHeight * y / 100) && attempts < maxAttempts);
+      
+      return { x, y };
+    }
+
+    positiveA.forEach((word,i)=>{
+      const span = document.createElement("span");
+      span.textContent = word;
+      span.classList.add("floating-word");
+
+      const pos = getRandomPosition();
+      span.style.left = pos.x + "%";
+      span.style.top = pos.y + "%";
+      span.style.animationDuration = (8 + Math.random() * 8) + "s";
+      span.style.animationDelay = (i * 0.3) + "s";
+
+      // Click to scurry away
+      span.addEventListener("click", (e) => {
+        e.stopPropagation();
+        span.classList.add("scurry");
+        
+        setTimeout(() => {
+          // Respawn at new position after scurrying
+          span.classList.remove("scurry");
+          const newPos = getRandomPosition();
+          span.style.left = newPos.x + "%";
+          span.style.top = newPos.y + "%";
+          span.style.animationDuration = (8 + Math.random() * 8) + "s";
+        }, 600);
+      });
+
+      containerWords.appendChild(span);
+    });
+
+    // Reposition words when window resizes
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        document.querySelectorAll('.floating-word').forEach(span => {
+          const newPos = getRandomPosition();
+          span.style.left = newPos.x + "%";
+          span.style.top = newPos.y + "%";
+        });
+      }, 250);
+    });
+
+    // --- LETTER MODAL ---
+    const envelopeBtn = document.getElementById('envelope-btn');
+    const letterOverlay = document.getElementById('letter-overlay');
+    const letterClose = document.getElementById('letter-close');
+
+    envelopeBtn.addEventListener('click', () => {
+      letterOverlay.classList.add('active');
+    });
+
+    letterClose.addEventListener('click', () => {
+      letterOverlay.classList.remove('active');
+    });
+
+    letterOverlay.addEventListener('click', (e) => {
+      if (e.target === letterOverlay) {
+        letterOverlay.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
